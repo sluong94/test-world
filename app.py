@@ -156,7 +156,7 @@ def apply_label(series: pd.Series, values_map: dict) -> pd.Series:
 
 # ── Chart builders ───────────────────────────────────────────────────────────
 
-def chart_single(df: pd.DataFrame, varname: str, q_info: dict):
+def chart_single(df: pd.DataFrame, varname: str, q_info: dict, key: str = None):
     """Bar chart for a single categorical question."""
     col = df[varname].dropna()
     if col.empty:
@@ -195,10 +195,10 @@ def chart_single(df: pd.DataFrame, varname: str, q_info: dict):
         height=max(250, len(counts) * 40),
     )
     fig.update_traces(textposition="outside")
-    st.plotly_chart(fig, width='stretch')
+    st.plotly_chart(fig, width='stretch', key=key or varname)
 
 
-def chart_battery(df: pd.DataFrame, group_info: dict):
+def chart_battery(df: pd.DataFrame, group_info: dict, key: str = None):
     """Stacked bar chart for a battery / grid question."""
     rows = group_info["rows"]          # [(varname, statement_label)]
     scale = group_info["scale_values"] # {1: 'Strongly disagree', ...}
@@ -238,7 +238,7 @@ def chart_battery(df: pd.DataFrame, group_info: dict):
             height=max(250, len(records) * 40),
         )
         fig.update_traces(textposition="outside")
-        st.plotly_chart(fig, width='stretch')
+        st.plotly_chart(fig, width='stretch', key=f"{key}_multi")
 
     else:
         # Battery: stacked % bar per statement
@@ -290,7 +290,7 @@ def chart_battery(df: pd.DataFrame, group_info: dict):
             height=max(300, len(rows) * 50),
         )
         fig.update_traces(textposition="inside")
-        st.plotly_chart(fig, width='stretch')
+        st.plotly_chart(fig, width='stretch', key=f"{key}_battery")
 
 
 # ── Build ordered display list ───────────────────────────────────────────────
@@ -443,7 +443,7 @@ def main():
                     if item_name in filtered_df.columns:
                         n = filtered_df[item_name].notna().sum()
                         st.caption(f"n = {n:,}")
-                        chart_single(filtered_df, item_name, q_info)
+                        chart_single(filtered_df, item_name, q_info, key=item_name)
                     else:
                         st.info("Column not found in data.")
 
@@ -454,7 +454,7 @@ def main():
 
                 with st.expander(f"**[{item_name}]** {q_text}", expanded=False):
                     st.caption(q_type)
-                    chart_battery(filtered_df, group_info)
+                    chart_battery(filtered_df, group_info, key=item_name)
 
 
 if __name__ == "__main__":
