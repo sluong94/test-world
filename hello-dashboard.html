@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hello Dashboard</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f2f5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: #333;
+      margin-bottom: 8px;
+    }
+
+    p.subtitle {
+      color: #666;
+      margin-bottom: 32px;
+    }
+
+    .language-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 12px;
+      width: 100%;
+      max-width: 700px;
+      margin-bottom: 40px;
+    }
+
+    .lang-btn {
+      padding: 12px 8px;
+      border: 2px solid #ddd;
+      border-radius: 10px;
+      background: white;
+      cursor: pointer;
+      font-size: 0.9rem;
+      text-align: center;
+      transition: all 0.2s;
+      color: #444;
+    }
+
+    .lang-btn:hover {
+      border-color: #6c63ff;
+      color: #6c63ff;
+    }
+
+    .lang-btn.active {
+      background: #6c63ff;
+      border-color: #6c63ff;
+      color: white;
+      font-weight: bold;
+    }
+
+    .lang-btn .flag {
+      display: block;
+      font-size: 1.5rem;
+      margin-bottom: 4px;
+    }
+
+    .display-card {
+      background: white;
+      border-radius: 16px;
+      padding: 40px 60px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      max-width: 500px;
+      width: 100%;
+    }
+
+    .display-card .hello-word {
+      font-size: 3.5rem;
+      font-weight: bold;
+      color: #6c63ff;
+      margin-bottom: 8px;
+    }
+
+    .display-card .language-name {
+      font-size: 1.1rem;
+      color: #888;
+    }
+
+    .display-card .pronunciation {
+      margin-top: 12px;
+      font-size: 0.95rem;
+      color: #aaa;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Hello World</h1>
+  <p class="subtitle">Pick a language to see how to say hello</p>
+
+  <div class="language-grid" id="langGrid"></div>
+
+  <div class="display-card">
+    <div class="hello-word" id="helloWord">Hello</div>
+    <div class="language-name" id="langName">English</div>
+    <div class="pronunciation" id="pronunciation">/ heh-LOH /</div>
+  </div>
+
+  <script>
+    const languages = [
+      { name: "English",    flag: "🇬🇧", hello: "Hello",      pronunciation: "/ heh-LOH /" },
+      { name: "Spanish",    flag: "🇪🇸", hello: "Hola",       pronunciation: "/ OH-lah /" },
+      { name: "French",     flag: "🇫🇷", hello: "Bonjour",    pronunciation: "/ bon-ZHOOR /" },
+      { name: "German",     flag: "🇩🇪", hello: "Hallo",      pronunciation: "/ HAH-loh /" },
+      { name: "Italian",    flag: "🇮🇹", hello: "Ciao",       pronunciation: "/ CHOW /" },
+      { name: "Portuguese", flag: "🇧🇷", hello: "Olá",        pronunciation: "/ oh-LAH /" },
+      { name: "Japanese",   flag: "🇯🇵", hello: "こんにちは",   pronunciation: "/ kon-nee-chee-WAH /" },
+      { name: "Korean",     flag: "🇰🇷", hello: "안녕하세요",   pronunciation: "/ ahn-nyong-ha-SE-yo /" },
+      { name: "Chinese",    flag: "🇨🇳", hello: "你好",        pronunciation: "/ nee HAO /" },
+      { name: "Arabic",     flag: "🇸🇦", hello: "مرحبا",      pronunciation: "/ mar-HA-ban /" },
+      { name: "Hindi",      flag: "🇮🇳", hello: "नमस्ते",      pronunciation: "/ nah-mah-STAY /" },
+      { name: "Russian",    flag: "🇷🇺", hello: "Привет",     pronunciation: "/ pree-VYET /" },
+      { name: "Greek",      flag: "🇬🇷", hello: "Γεια σας",   pronunciation: "/ YAH sahs /" },
+      { name: "Swedish",    flag: "🇸🇪", hello: "Hej",        pronunciation: "/ HEY /" },
+      { name: "Swahili",    flag: "🇰🇪", hello: "Habari",     pronunciation: "/ ha-BAH-ree /" },
+    ];
+
+    const grid = document.getElementById('langGrid');
+    let activeIndex = 0;
+
+    function selectLanguage(index) {
+      activeIndex = index;
+      const lang = languages[index];
+      document.getElementById('helloWord').textContent = lang.hello;
+      document.getElementById('langName').textContent = lang.name;
+      document.getElementById('pronunciation').textContent = lang.pronunciation;
+
+      document.querySelectorAll('.lang-btn').forEach((btn, i) => {
+        btn.classList.toggle('active', i === index);
+      });
+    }
+
+    languages.forEach((lang, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'lang-btn' + (i === 0 ? ' active' : '');
+      btn.innerHTML = `<span class="flag">${lang.flag}</span>${lang.name}`;
+      btn.addEventListener('click', () => selectLanguage(i));
+      grid.appendChild(btn);
+    });
+  </script>
+
+</body>
+</html>
