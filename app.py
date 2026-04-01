@@ -172,11 +172,17 @@ def chart_single(df: pd.DataFrame, varname: str, q_info: dict, key: str = None):
 
     # Preserve natural order if values_map is ordered
     if values_map:
-        ordered_labels = [v for v in values_map.values() if v in counts["Response"].values]
-        extra = [r for r in counts["Response"] if r not in ordered_labels]
+        seen = set()
+        ordered_labels = []
+        for v in values_map.values():
+            if v in counts["Response"].values and v not in seen:
+                ordered_labels.append(v)
+                seen.add(v)
+        extra = [r for r in counts["Response"] if r not in seen]
         order = ordered_labels + extra
-        counts["Response"] = pd.Categorical(counts["Response"], categories=order, ordered=True)
-        counts = counts.sort_values("Response")
+        if len(order) == len(set(order)):  # only apply if truly unique
+            counts["Response"] = pd.Categorical(counts["Response"], categories=order, ordered=True)
+            counts = counts.sort_values("Response")
 
     fig = px.bar(
         counts,
